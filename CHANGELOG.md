@@ -13,6 +13,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   becomes "[This HTML could not be turned into text.]". The invisible-character test is core's
   shared check, which now also catches line and paragraph separators.
 
+### Fixed
+
+- **`docs/tools.md` says where a search without `folder` runs when there is no all-mail view**:
+  in each visible mailbox except a view of mail kept elsewhere, such as `Starred`, unless
+  nothing else is visible.
+
 ## [0.1.0] — First release
 
 The first working server: read-only access to an IMAP mailbox for an MCP client, built for Proton

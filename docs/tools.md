@@ -37,7 +37,8 @@ Text arguments are at most 200 characters and match as written, in any letter ca
 server received the message. With no argument at all it lists the newest mail.
 
 Without `folder`, the search runs in the server's all-mail view when there is one and the client
-may open it, and otherwise in each visible mailbox in turn.
+may open it, and otherwise in each visible mailbox in turn, leaving out a view of mail kept
+elsewhere (such as `Starred`) unless nothing else is visible.
 
 Returns:
 
