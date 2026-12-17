@@ -4,7 +4,6 @@ component:imap:
           - src/second_brain_imap/imap.py
           - src/second_brain_imap/mailbox.py
           - src/second_brain_imap/mime.py
-          - src/second_brain_imap/textclean.py
           - src/second_brain_imap/ids.py
           - src/second_brain_imap/scope.py
           - src/second_brain_imap/config.py
