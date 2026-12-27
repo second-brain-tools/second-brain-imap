@@ -1748,7 +1748,7 @@ wheels = [
 
 [[package]]
 name = "second-brain-core"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fastmcp" },
@@ -1757,9 +1757,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "python-dotenv" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/20/92/1b77277e1202ff06cbe27c37757079ae18f1b0a636f3c1e9f0d889f3ffad/second_brain_core-0.2.0.tar.gz", hash = "sha256:36a0a05c7ebc4a1595e2cff88c52f8b5b77e533db5736db9b7d57f1d852b4b14", size = 457307, upload-time = "2026-11-22T13:52:42.449Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c2/26/f65cd5ae4edf47a7062ca06242457f72b75ee93dc29fa2cd1d536836a3f0/second_brain_core-0.3.0.tar.gz", hash = "sha256:63f82966ccb6eaf6c7ac27c3549752d541a05b0516ce03e06bc903cba03577af", size = 458596, upload-time = "2026-12-23T15:17:07.855Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/58/72c9c4cf6edb3c0db132ed32353a0916a0b03e5678196ade059026e34b3c/second_brain_core-0.2.0-py3-none-any.whl", hash = "sha256:284c70f9bbb510870ebee5b6dfb9d9f6812c22a2e4882c3c3d656abdfab72143", size = 64305, upload-time = "2026-11-22T13:52:41.314Z" },
+    { url = "https://files.pythonhosted.org/packages/08/0d/a18a61536fab79352424f1da485db051ea72790c20142fd28a857829abcb/second_brain_core-0.3.0-py3-none-any.whl", hash = "sha256:92beb557f48a74bd7b2dd44d25bc9e70d8cd46ba1794afa35af6422e8e6124f2", size = 64951, upload-time = "2026-12-23T15:17:06.579Z" },
 ]
 
 [[package]]
@@ -1790,7 +1790,7 @@ requires-dist = [
     { name = "imapclient", specifier = ">=4.3" },
     { name = "pydantic", specifier = ">=2" },
     { name = "python-dotenv", specifier = ">=1.0" },
-    { name = "second-brain-core", specifier = ">=0.2,<0.3" },
+    { name = "second-brain-core", specifier = ">=0.2,<0.4" },
 ]
 
 [package.metadata.requires-dev]
