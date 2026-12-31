@@ -157,16 +157,27 @@ def scope_of(settings: Settings, folders: list[FolderInfo]) -> FolderScope:
             )
     defaults: set[str] = set()
     if settings.hide_spam_and_trash:
-        for role, names in (("spam", _SPAM_NAMES), ("trash", _TRASH_NAMES)):
-            found = _with_role(role, names, folders)
-            if not found and not (excluded & selectable):
+        roles = {
+            role: _with_role(role, names, folders)
+            for role, names in (("spam", _SPAM_NAMES), ("trash", _TRASH_NAMES))
+        }
+        for role, found in roles.items():
+            if not found:
                 # "Hidden by default" must not quietly mean "not hidden": a server
-                # that doesn't say which mailbox this is has to be told by name.
+                # that doesn't say which mailbox this is has to be told by name. An
+                # exclusion is no answer: nothing says which one was meant as this.
+                other = "trash" if role == "spam" else "spam"
+                also = ", ".join(repr(folder.name) for folder in roles[other])
+                if also:
+                    also = (
+                        f"; the switch then no longer hides {other.capitalize()} either, "
+                        f"so name {also} there too"
+                    )
                 raise FolderFilterError(
                     f"{HIDE_SPAM_AND_TRASH_VAR} is on, but the mail server doesn't say which "
-                    f"mailbox is {role.capitalize()} and none has a usual name for it. Name the "
-                    f"mailboxes to hide in {EXCLUDE_FOLDERS_VAR}, or set "
-                    f"{HIDE_SPAM_AND_TRASH_VAR}=false"
+                    f"mailbox is {role.capitalize()} and none has a usual name for it. Name "
+                    f"both Spam and Trash in {EXCLUDE_FOLDERS_VAR} and set "
+                    f"{HIDE_SPAM_AND_TRASH_VAR}=false{also}"
                 )
             for folder in found:
                 defaults |= _covered(folder, folders)

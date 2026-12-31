@@ -81,7 +81,8 @@ def test_check_says_when_spam_and_trash_are_shown(
     assert capsys.readouterr().out.splitlines()[1:] == [
         "Mailboxes a client can open: 10 of 10.",
         "Hidden: none.",
-        "Spam and Trash: not hidden (SBI_HIDE_SPAM_AND_TRASH is off).",
+        "Spam and Trash: hidden only if SBI_EXCLUDE_FOLDERS names them "
+        "(SBI_HIDE_SPAM_AND_TRASH is off).",
     ]
 
 
@@ -114,7 +115,8 @@ def test_folders_marks_every_mailbox(
     assert lines[:3] == [
         "Mailboxes a client can open: 4 of 10.",
         "Hidden: 1; their messages are withheld wherever they appear.",
-        "Spam and Trash: not hidden (SBI_HIDE_SPAM_AND_TRASH is off).",
+        "Spam and Trash: hidden only if SBI_EXCLUDE_FOLDERS names them "
+        "(SBI_HIDE_SPAM_AND_TRASH is off).",
     ]
     marks = {
         line.split(None, 2)[-1] if line[0] != "-" else line.split()[-1]: line.split()[0]
