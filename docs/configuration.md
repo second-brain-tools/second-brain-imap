@@ -52,8 +52,11 @@ covers the mailbox and everything under it.
 
 Spam and Trash are the mailboxes the mail server flags as such (Bridge does). On a server that
 flags nothing they are found by their usual names (`Spam`, `Junk`, `Trash`, `Deleted Items` and
-the like). If neither works, nothing is guessed: the server is refused until you name the
-mailboxes in `SBI_EXCLUDE_FOLDERS` or set the switch to `false`.
+the like). If neither works, nothing is guessed: while the switch is on, the server is refused,
+whatever `SBI_EXCLUDE_FOLDERS` lists, because nothing says which listed mailbox was meant as Spam
+or Trash. To go on, name both Spam and Trash in `SBI_EXCLUDE_FOLDERS` and set
+`SBI_HIDE_SPAM_AND_TRASH=false`. With the switch off it no longer hides the one that was found
+either, so name that one too; the error names it.
 
 The two lists do different jobs:
 
@@ -77,7 +80,8 @@ rather than resolved by guessing:
 - the view of all mail (Bridge's `All Mail`) in `SBI_EXCLUDE_FOLDERS`: every message is in it, so
   that would hide everything. To keep it closed, leave it out of `SBI_FOLDERS`;
 - Spam or Trash in `SBI_FOLDERS` while `SBI_HIDE_SPAM_AND_TRASH` is on;
-- the switch on, and no mailbox recognisable as Spam or as Trash (above);
+- the switch on, and no mailbox recognisable as Spam or as Trash, even with mailboxes in
+  `SBI_EXCLUDE_FOLDERS` (above);
 - settings that leave nothing visible;
 - `SBI_HIDE_SPAM_AND_TRASH` set to something that is neither a yes nor a no (the protection stays
   on; the commands refuse to run so that you find out).

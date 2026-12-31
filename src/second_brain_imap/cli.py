@@ -22,7 +22,7 @@ from second_brain_core.remote import (
 )
 
 from . import __version__, imap
-from .config import HIDE_SPAM_AND_TRASH_VAR, Settings
+from .config import EXCLUDE_FOLDERS_VAR, HIDE_SPAM_AND_TRASH_VAR, Settings
 from .errors import FolderFilterError, MailError, ServeConfigError
 from .identity import SERVER
 from .imap import FolderStatus
@@ -167,7 +167,10 @@ def summary_lines(
     else:
         lines.append("Hidden: none.")
     if not settings.hide_spam_and_trash:
-        lines.append(f"Spam and Trash: not hidden ({HIDE_SPAM_AND_TRASH_VAR} is off).")
+        lines.append(
+            f"Spam and Trash: hidden only if {EXCLUDE_FOLDERS_VAR} names them "
+            f"({HIDE_SPAM_AND_TRASH_VAR} is off)."
+        )
     return lines
 
 

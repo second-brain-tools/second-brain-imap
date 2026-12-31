@@ -128,10 +128,43 @@ def test_hidden_by_default_never_quietly_means_not_hidden() -> None:
     with pytest.raises(FolderFilterError) as caught:
         scope_of(settings_for(), unflagged("INBOX", "Trash", "Pourriel"))
     assert "which mailbox is Spam" in caught.value.detail
-    # The two ways out: name them, or say they need not be hidden.
-    named = scope_of(settings_for(exclude_folders=("Courrier indésirable", "Corbeille")), folders)
+    # The switch would no longer hide the one that was found, so the message names it.
+    assert "no longer hides Trash either, so name 'Trash' there too" in caught.value.detail
+    # The way out: name both, and turn the switch off; or say they need not be hidden.
+    both = ("Courrier indésirable", "Corbeille")
+    named = scope_of(settings_for(exclude_folders=both, hide_spam_and_trash=False), folders)
     assert named.hidden == {"Courrier indésirable", "Corbeille"}
     assert scope_of(settings_for(hide_spam_and_trash=False), folders).hidden == set()
+
+
+def test_an_exclusion_does_not_answer_for_spam_and_trash() -> None:
+    """Nothing says which excluded mailbox was meant as Spam, so the switch still refuses."""
+    folders = unflagged("INBOX", "Work", "Courrier indésirable", "Corbeille")
+    # An unrelated exclusion leaves the unknown Spam and Trash visible: refused.
+    with pytest.raises(FolderFilterError) as caught:
+        scope_of(settings_for(exclude_folders=("Work",)), folders)
+    assert "SBI_HIDE_SPAM_AND_TRASH is on" in caught.value.detail
+    # Both named while the switch is on: refused too, with the way out.
+    with pytest.raises(FolderFilterError) as caught:
+        scope_of(settings_for(exclude_folders=("Courrier indésirable", "Corbeille")), folders)
+    assert (
+        "Name both Spam and Trash in SBI_EXCLUDE_FOLDERS and set SBI_HIDE_SPAM_AND_TRASH=false"
+        in caught.value.detail
+    )
+    # One found by its usual name, the other named: the switch is still on, so refused.
+    spam_named = settings_for(exclude_folders=("Pourriel",))
+    with pytest.raises(FolderFilterError) as caught:
+        scope_of(spam_named, unflagged("INBOX", "Trash", "Pourriel"))
+    assert "so name 'Trash' there too" in caught.value.detail
+
+
+def test_a_server_that_marks_or_names_both_is_unaffected_by_exclusions(bridge: FakeServer) -> None:
+    flagged = scope_of(settings_for(exclude_folders=("Archive",)), listed(bridge))
+    assert flagged.hidden == {"Spam", "Trash", "Archive"}
+    named = scope_of(
+        settings_for(exclude_folders=("Work",)), unflagged("INBOX", "Work", "Junk", "Trash")
+    )
+    assert named.hidden == {"Work", "Junk", "Trash"}
 
 
 def test_a_flag_wins_over_a_name(bridge: FakeServer) -> None:

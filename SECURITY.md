@@ -43,8 +43,10 @@ public URL. See [docs/remote-access.md](docs/remote-access.md).
 
 - Spam and Trash are hidden by default; so is every mailbox in `SBI_EXCLUDE_FOLDERS`. Spam and
   Trash are the mailboxes the server flags as such, or failing that the ones with a usual name
-  for them. A server that does neither is refused until the mailboxes are named or the switch is
-  turned off: "hidden by default" never quietly means "not hidden".
+  for them. While the switch is on, a server that does neither is refused, whatever
+  `SBI_EXCLUDE_FOLDERS` lists: "hidden by default" never quietly means "not hidden". To go on,
+  name both Spam and Trash in `SBI_EXCLUDE_FOLDERS` and set `SBI_HIDE_SPAM_AND_TRASH=false`; the
+  error names the one that was found, which the switch then no longer hides.
 - A hidden message is withheld wherever else the mail server shows a copy of it. Copies are
   matched by Proton's message id where Bridge provides it. On other servers, by a digest of the
   Message-ID, date, sender and subject together: a Message-ID alone is public, and would let a

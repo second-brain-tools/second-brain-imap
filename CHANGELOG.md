@@ -12,6 +12,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   this package's own copy (#9). Behaviour is unchanged, except that HTML that can't be read now
   becomes "[This HTML could not be turned into text.]". The invisible-character test is core's
   shared check, which now also catches line and paragraph separators.
+- **Act on this if your mail server neither flags nor names Spam or Trash**: while
+  `SBI_HIDE_SPAM_AND_TRASH` is on, such a server is now refused whatever `SBI_EXCLUDE_FOLDERS`
+  lists. Before, any exclusion at all, even of an unrelated mailbox such as `Work`, switched this
+  refusal off and left an unknown Spam or Trash visible without a word. Nothing says which
+  excluded mailbox was meant as Spam or Trash, so a server that started with the mailboxes named
+  and the switch on is now refused too. To go on, name both Spam and Trash in
+  `SBI_EXCLUDE_FOLDERS` and set `SBI_HIDE_SPAM_AND_TRASH=false`; the error names the one that was
+  found, since the switch then no longer hides it. With the switch off, the commands' summary
+  now says that Spam and Trash are hidden only if `SBI_EXCLUDE_FOLDERS` names them, not that they
+  are "not hidden".
 
 ### Fixed
 
